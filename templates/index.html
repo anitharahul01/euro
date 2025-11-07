@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Eurovision Success Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input,
+        select {
+            width: 200px;
+            padding: 5px;
+        }
+
+        .result,
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🎯 Eurovision Points Predictor</h2>
+    <form method="POST" action="/predict">
+        <label for="english">Song in English:</label>
+        <select name="english" id="english">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label for="group">Group or Solo:</label>
+        <select name="group" id="group">
+            <option value="0">Group</option>
+            <option value="1">Solo</option>
+        </select>
+
+        <label for="gender">Artist Gender:</label>
+        <select name="gender" id="gender">
+            <option value="0">Male</option>
+            <option value="1">Female</option>
+        </select>
+
+        <label for="danceability">Danceability:</label>
+        <input type="number" step="0.01" name="danceability" id="danceability" required>
+
+        <label for="energy">Energy:</label>
+        <input type="number" step="0.01" name="energy" id="energy" required>
+
+        <input type="submit" value="Predict Points">
+    </form>
+
+    {% if result %}
+    <div class="result">{{ result }}</div>
+    {% endif %}
+
+    <hr>
+
+    <h2>🇪🇺 Find Your Country's Best Voting Friend</h2>
+    <form method="POST" action="/voting_history">
+        <label for="country">Select Country:</label>
+        <select name="country" id="country">
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+            <option value="Italy">Italy</option>
+            <option value="Spain">Spain</option>
+            <option value="Sweden">Sweden</option>
+            <option value="United Kingdom">United Kingdom</option>
+        </select>
+
+        <input type="submit" value="Find Best Friend">
+    </form>
+
+    {% if message %}
+    <div class="message">{{ message }}</div>
+    {% endif %}
+
+</body>
+
+</html>
